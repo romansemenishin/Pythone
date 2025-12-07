@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Профіль студента{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-header bg-warning text-dark">
+        <h4>Досьє Семенишин Роман</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/4333/4333609.png"
+              class="img-fluid rounded-circle border border-3 border-warning mb-3" alt="Student Avatar">
+          </div>
+          <div class="col-md-8">
+            <h3 class="card-title">Семенишин Роман (Junior)</h3>
+            <p class="text-muted"><i>Homo Coders (Людина Кодуюча)</i></p>
+
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><strong>Суперсила:</strong> Вміє гуглити помилки швидше за світло.</li>
+              <li class="list-group-item"><strong>Слабкість:</strong> Забута крапка з комою (або відступи в Python).
+              </li>
+              <li class="list-group-item"><strong>Раціон:</strong> Кава, енергетики та піца о 3-й ночі.</li>
+              <li class="list-group-item"><strong>Девіз:</strong> "На моєму комп'ютері працювало!"</li>
+            </ul>
+
+            <div class="alert alert-info mt-3">
+              <strong>Особлива прикмета:</strong> Коли код не працює - плаче, коли працює - боїться дихати на
+              клавіатуру.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

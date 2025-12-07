@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Наші продукти</h2>
+    <ul>
+        {% for item in products %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

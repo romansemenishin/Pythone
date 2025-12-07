@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow p-4">
+    <h1>Ласкаво просимо, {{ session['username'] }}!</h1>
+    <p>Ви успішно авторизувалися.</p>
+    
+    <div class="mb-4">
+        <h4>Оберіть тему:</h4>
+        <a href="{{ url_for('users.change_theme', theme='light-theme') }}" class="btn btn-outline-dark">Світла</a>
+        <a href="{{ url_for('users.change_theme', theme='dark-theme') }}" class="btn btn-dark">Темна</a>
+        <a href="{{ url_for('users.change_theme', theme='green-theme') }}" class="btn btn-success">Зелена</a>
+    </div>
+
+    <hr>
+
+    <h3>Управління куками</h3>
+    
+    <form action="{{ url_for('users.add_cookie') }}" method="POST" class="row g-3 mb-3 align-items-end">
+        <div class="col-auto">
+            <label>Ключ:</label>
+            <input type="text" name="key" class="form-control" required>
+        </div>
+        <div class="col-auto">
+            <label>Значення:</label>
+            <input type="text" name="value" class="form-control" required>
+        </div>
+        <div class="col-auto">
+            <label>Час життя (сек):</label>
+            <input type="number" name="age" class="form-control" value="60">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Додати куку</button>
+        </div>
+    </form>
+
+    <form action="{{ url_for('users.delete_cookie') }}" method="POST" class="row g-3 mb-3 align-items-end">
+        <div class="col-auto">
+            <label>Ключ для видалення:</label>
+            <input type="text" name="key" class="form-control" required>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-warning">Видалити по ключу</button>
+        </div>
+    </form>
+    
+    <a href="{{ url_for('users.delete_all_cookies') }}" class="btn btn-danger mb-3">Видалити ВСІ куки</a>
+
+    <h4>Список активних куків:</h4>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Ключ</th>
+                <th>Значення</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, value in cookies.items() %}
+            <tr>
+                <td>{{ key }}</td>
+                <td>{{ value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
