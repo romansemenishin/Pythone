@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('users.greetings', name='John', age=30) }}">Greet John</a></li>
+            <li><a href="{{ url_for('users.admin') }}">Admin</a></li>
+        </ul>
+    </nav>
+
+    <h2>Привіт, {{ name }}!</h2>
+    {% if age %}
+        <p>Ваш вік: {{ age }} років.</p>
+    {% else %}
+        <p>Вік невідомий.</p>
+    {% endif %}
+    
+    <hr>
+    <a href="{{ url_for('users.admin') }}">Перейти до Адміна</a>
+{% endblock %}
